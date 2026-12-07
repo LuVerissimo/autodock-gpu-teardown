@@ -4,7 +4,7 @@ This repository documents an independent performance study of AutoDock-GPU by Lu
 with, reviewed by, or endorsed by Scripps Research, the Forli lab, or the AutoDock-GPU developers. AutoDock is a
 trademark of the Scripps Research Institute.
 
-- `scripts/`: GPL-2.0-or-later (see the GNU GPL v2 text in the AutoDock-GPU repository).
+- `scripts/` and `tests/`: GPL-2.0-or-later (see the GNU GPL v2 text in the AutoDock-GPU repository).
 - `patches/`: diffs against AutoDock-GPU files; each change carries the license of the file it modifies
   (GPL-2.0-or-later or LGPL-2.1-or-later). `ceiling-noatomic-WRONG-OUTPUT.diff` produces incorrect docking results
   by design and exists only to time an upper bound.

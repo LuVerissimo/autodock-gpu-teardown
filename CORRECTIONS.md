@@ -3,6 +3,24 @@
 Corrections to published files, newest first. The original value is kept here; the git history keeps
 the original file.
 
+## 2026-12-07: KS p-value at D = 0 in `scripts/dist_compare.py`
+
+**What was published.** `ks()` in `scripts/dist_compare.py` returned **p = 0** when the KS statistic D is 0. The
+p-value is an alternating series that sums to 0 at D = 0, so two seed distributions with identical empirical
+distributions got p = 0 and failed the KS criterion, the opposite of the right answer.
+
+**Correct behaviour.** At D = 0 the tool now returns p = 1. Results with D > 0 are unchanged. This is the same fix
+as in the later tool where the defect was found (`gpu-teardown-kit`, commit `041b45f`).
+
+**What does not change.** No published number. Every KS row in `data/phase1/seed_distributions_equivalence.txt`
+has D > 0 (smallest 0.042), so no p-value, failed-criterion list, calibration or verdict in this repository
+changes. The data files are left as published.
+
+**Tests.** `tests/test_dist_compare.py` (new) checks p = 1 at D = 0 (identical samples, reordered samples, and the
+same distribution at another sample size), that p-values for D > 0 equal the pre-fix output exactly, and a full
+run of the tool on synthetic `.dlg` files. Run with `python3 -m unittest discover -s tests`. Against the pre-fix
+script the three D = 0 cases and the identical-input run fail; the rest pass.
+
 ## 2026-11-07: initcheck totals in `data/phase1/compute_sanitizer_summary.txt`
 
 **What was published.** The three `initcheck` lines (builds `base_tensor`, `fix1_tensor`, `fix12_shfl`)

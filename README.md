@@ -202,6 +202,6 @@ SHA-256 `28b3a2ff672cd0a98717e7c1b892e5b410719c1608755376cc4adaab8140c24c`. Prof
 ## License
 
 - Report text and data (`README.md`, `data/`, the release tarball): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
-- `scripts/`: GPL-2.0-or-later.
+- `scripts/` and `tests/`: GPL-2.0-or-later.
 - `patches/`: modify AutoDock-GPU files and carry those files' licenses (GPL-2.0-or-later / LGPL-2.1-or-later).
 - See [NOTICE.md](NOTICE.md).
